@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACCIO WORK - AI Agent Đầu Tiên Của Alibaba.com | Sự Kiện Ra Mắt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#FF6A00;
+    --orange-deep:#E85D00;
+    --ink:#181512;
+    --ink-soft:#4A433D;
+    --cream:#FFFBF6;
+    --cream-deep:#FFF1E4;
+    --teal:#0F9E90;
+    --teal-soft:#E4F6F3;
+    --line:#EDE2D6;
+    --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Montserrat',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono',monospace;letter-spacing:.06em;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+  section{padding:88px 0;position:relative;}
+  h1,h2,h3{font-weight:800;letter-spacing:-0.01em;}
+  .icon{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex-shrink:0;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--orange-deep);font-weight:500;
+    background:var(--cream-deep);
+    border:1px solid #FFD9B8;
+    padding:6px 14px;border-radius:100px;
+    margin-bottom:20px;
+  }
+  .eyebrow .dotwrap{width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0;animation:pulse 1.6s infinite;}
+
+  /* ===== scroll reveal ===== */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s);}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+  @keyframes floatBlob{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(30px,-24px) scale(1.08);}66%{transform:translate(-24px,18px) scale(.95);}}
+  @keyframes gradientShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+  @keyframes glowPulse{0%,100%{box-shadow:0 30px 60px -20px rgba(24,21,18,.45), 0 0 0 0 rgba(15,158,144,0);}50%{box-shadow:0 30px 60px -20px rgba(24,21,18,.45), 0 0 46px 4px rgba(15,158,144,.28);}}
+  @keyframes scan{0%{top:-2%;opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{top:100%;opacity:0;}}
+  @keyframes taskIn{from{opacity:0;transform:translateX(-10px);}to{opacity:1;transform:translateX(0);}}
+  @keyframes ringPulse{0%{box-shadow:0 0 0 0 rgba(255,106,0,.28);}70%{box-shadow:0 0 0 9px rgba(255,106,0,0);}100%{box-shadow:0 0 0 0 rgba(255,106,0,0);}}
+  @keyframes ringPulseTeal{0%{box-shadow:0 0 0 0 rgba(15,158,144,.28);}70%{box-shadow:0 0 0 9px rgba(15,158,144,0);}100%{box-shadow:0 0 0 0 rgba(15,158,144,0);}}
+  @keyframes dashMove{to{stroke-dashoffset:-24;}}
+
+  /* ===== TOP ANNOUNCEMENT BAR ===== */
+  .topbar{
+    background:var(--ink);color:#fff;
+    font-size:13.5px;text-align:center;padding:10px 20px;
+    font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  }
+  .topbar .icon{color:var(--orange);width:15px;height:15px;}
+  .topbar b{color:var(--orange);}
+  .topbar a{text-decoration:underline;text-underline-offset:2px;}
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,251,246,.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1120px;margin:0 auto;padding:16px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .logo{font-weight:900;font-size:19px;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px;}
+  .logo span{color:var(--orange);}
+  .navlinks{display:flex;gap:28px;font-size:13.5px;font-weight:600;flex-wrap:wrap;}
+  .navlinks a{color:var(--ink-soft);white-space:nowrap;position:relative;padding-bottom:2px;}
+  .navlinks a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;background:var(--orange);transition:right .25s ease;}
+  .navlinks a:hover{color:var(--orange-deep);}
+  .navlinks a:hover::after{right:0;}
+  .navcta{
+    background:var(--orange);color:#fff;padding:10px 20px;border-radius:100px;
+    font-size:13.5px;font-weight:700;white-space:nowrap;position:relative;overflow:hidden;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:15px 28px;border-radius:100px;font-weight:700;font-size:14.5px;
+    transition:transform .18s ease, box-shadow .18s ease;position:relative;overflow:hidden;
+  }
+  .btn .icon{width:16px;height:16px;}
+  .btn-primary{background:var(--orange);color:#fff;box-shadow:0 8px 20px rgba(255,106,0,.28);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(255,106,0,.38);}
+  .btn-primary::after, .navcta::after{
+    content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;
+    background:linear-gradient(115deg,transparent,rgba(255,255,255,.55),transparent);
+    transform:skewX(-18deg);transition:left .65s ease;
+  }
+  .btn-primary:hover::after, .navcta:hover::after{left:130%;}
+  .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:#fff;transform:translateY(-2px);}
+
+  @media (max-width:860px){ .navlinks{display:none;} }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:96px 0 72px;
+    background:var(--cream);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-bg{position:absolute;inset:0;z-index:0;}
+  .blob{position:absolute;border-radius:50%;filter:blur(76px);animation:floatBlob 15s ease-in-out infinite;}
+  .blob-a{width:440px;height:440px;background:#FFC495;opacity:.65;top:-170px;right:-110px;}
+  .blob-b{width:380px;height:380px;background:#9CEBE0;opacity:.55;bottom:-160px;left:-100px;animation-delay:-7s;}
+  .grid-overlay{
+    position:absolute;inset:0;z-index:0;
+    background-image:radial-gradient(circle, rgba(24,21,18,.07) 1px, transparent 1px);
+    background-size:28px 28px;
+    -webkit-mask-image:linear-gradient(to bottom, black, transparent 78%);
+    mask-image:linear-gradient(to bottom, black, transparent 78%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;z-index:1;}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .hero h1{
+    font-size:clamp(34px,4.6vw,58px);
+    line-height:1.06;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(90deg,var(--orange-deep),#FF9A45,var(--teal),var(--orange-deep));
+    background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:gradientShift 7s ease infinite;
+  }
+  .hero p.lede{font-size:18px;color:var(--ink-soft);max-width:520px;margin-bottom:32px;font-weight:500;}
+  .hero-info{
+    display:flex;flex-wrap:wrap;gap:14px;margin-bottom:32px;
+  }
+  .info-chip{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:12px 16px;font-size:13.5px;font-weight:600;
+    display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(24,21,18,.03);
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .info-chip:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(255,106,0,.14);border-color:#FFD9B8;}
+  .info-chip .ic{
+    width:30px;height:30px;border-radius:8px;background:var(--cream-deep);color:var(--orange-deep);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+
+  /* Signature element: live task ticker "AI đang làm thay bạn" */
+  .agent-card{
+    background:var(--ink);border-radius:20px;padding:26px;color:#fff;
+    box-shadow:0 30px 60px -20px rgba(24,21,18,.45);
+    position:relative;overflow:hidden;
+    animation:glowPulse 4.5s ease-in-out infinite;
+  }
+  .agent-card .scanline{
+    position:absolute;left:0;right:0;height:2px;top:0;
+    background:linear-gradient(90deg,transparent,var(--teal),transparent);
+    animation:scan 3.6s linear infinite;pointer-events:none;
+  }
+  .agent-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;position:relative;z-index:1;}
+  .agent-card-head .who{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;}
+  .who .bot-ic{
+    width:26px;height:26px;border-radius:8px;background:rgba(15,158,144,.18);color:var(--teal);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .dot-live{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 1.6s infinite;flex-shrink:0;}
+  .live-tag{display:flex;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.45);}
+  .agent-task{
+    display:flex;align-items:center;gap:12px;
+    padding:13px 14px;border-radius:12px;background:rgba(255,255,255,.05);
+    margin-bottom:10px;font-size:13.5px;font-weight:500;
+    border:1px solid rgba(255,255,255,.07);position:relative;z-index:1;
+    animation:taskIn .6s ease both;
+  }
+  .agent-card-head{animation:taskIn .5s ease both;}
+  .agent-task:nth-child(2){animation-delay:.1s;}
+  .agent-task:nth-child(3){animation-delay:.32s;}
+  .agent-task:nth-child(4){animation-delay:.54s;}
+  .agent-task:nth-child(5){animation-delay:.76s;}
+  .agent-task .check{
+    width:22px;height:22px;border-radius:50%;flex-shrink:0;
+    background:var(--teal);display:flex;align-items:center;justify-content:center;color:var(--ink);
+  }
+  .agent-task .check .icon{width:13px;height:13px;stroke-width:3;}
+  .agent-task .txt small{display:block;color:rgba(255,255,255,.5);font-weight:500;font-size:11.5px;margin-top:2px;}
+  .agent-foot{
+    margin-top:16px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.15);
+    font-size:12.5px;color:rgba(255,255,255,.55);display:flex;justify-content:space-between;position:relative;z-index:1;
+  }
+  .agent-foot b{color:var(--teal);font-weight:700;}
+
+  /* ===== ICON BADGES (shared) ===== */
+  .icon-badge{
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    border-radius:12px;background:var(--cream-deep);color:var(--orange-deep);
+    animation:ringPulse 2.8s ease-out infinite;
+  }
+  .icon-badge.teal{background:var(--teal-soft);color:var(--teal);animation:ringPulseTeal 2.8s ease-out infinite;}
+
+  /* ===== 5 LÝ DO ===== */
+  .reasons-head{text-align:center;max-width:640px;margin:0 auto 48px;}
+  .reasons-head h2{font-size:clamp(26px,3.2vw,38px);}
+  .reason-grid{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+    background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  }
+  @media (max-width:900px){.reason-grid{grid-template-columns:repeat(2,1fr);} .reason-grid > div:first-child{grid-column:1/-1;}}
+  .reason{background:#fff;padding:30px 22px;text-align:left;transition:background .2s ease, transform .2s ease;}
+  .reason:hover{background:var(--cream-deep);transform:translateY(-3px);}
+  .reason .num{font-family:'IBM Plex Mono',monospace;color:var(--orange);font-size:12px;font-weight:600;margin-bottom:14px;display:block;}
+  .reason .icon-badge{width:44px;height:44px;margin-bottom:14px;}
+  .reason .icon-badge .icon{width:21px;height:21px;}
+  .reason:hover .icon-badge .icon{transform:scale(1.12) rotate(-4deg);}
+  .reason .icon-badge .icon{transition:transform .25s ease;}
+  .reason p{font-size:14px;font-weight:600;line-height:1.4;}
+
+  /* ===== ĐIỂM NHẤN ===== */
+  .section-alt{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .highlight-block{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start;margin-bottom:64px;}
+  .highlight-block:last-child{margin-bottom:0;}
+  @media (max-width:860px){.highlight-block{grid-template-columns:1fr;gap:22px;}}
+  .highlight-tag{
+    display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;
+    color:var(--teal);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;
+  }
+  .highlight-block h3{font-size:26px;line-height:1.25;}
+  .highlight-block h3 b{color:var(--orange);}
+  .check-list{list-style:none;}
+  .check-list li{
+    display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-soft);
+  }
+  .check-list li:last-child{border-bottom:none;}
+  .check-list .cm{
+    flex-shrink:0;width:23px;height:23px;border-radius:7px;background:var(--teal-soft);
+    color:var(--teal);display:flex;align-items:center;justify-content:center;margin-top:1px;
+  }
+  .check-list .cm .icon{width:13px;height:13px;stroke-width:3;}
+
+  /* ===== CASE STUDIES ===== */
+  .case-head{text-align:center;max-width:600px;margin:0 auto 44px;}
+  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media (max-width:900px){.case-grid{grid-template-columns:1fr;}}
+  .case-card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;
+    display:flex;flex-direction:column;gap:14px;transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .case-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px -16px rgba(255,106,0,.2);border-color:#FFD9B8;}
+  .case-logo{
+    width:48px;height:48px;border-radius:12px;background:var(--cream-deep);
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--orange-deep);font-size:16px;
+  }
+  .case-card h4{font-size:16px;}
+  .case-card p{font-size:13.8px;color:var(--ink-soft);}
+  .case-stat{
+    margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
+    display:flex;align-items:baseline;gap:8px;
+  }
+  .case-stat .big{font-size:24px;font-weight:900;color:var(--teal);font-variant-numeric:tabular-nums;}
+  .case-stat .lbl{font-size:12px;color:var(--ink-soft);font-weight:600;}
+
+  /* ===== ĐỐI TƯỢNG ===== */
+  .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media (max-width:800px){.audience-grid{grid-template-columns:1fr;}}
+  .aud-card{border-radius:20px;padding:34px;transition:transform .22s ease;}
+  .aud-card:hover{transform:translateY(-4px);}
+  .aud-card.a{background:var(--ink);color:#fff;}
+  .aud-card.b{background:var(--cream-deep);border:1px solid #FFD9B8;}
+  .aud-card h3{font-size:21px;margin-bottom:10px;}
+  .aud-card.a h3{color:var(--orange);}
+  .aud-card p.desc{font-size:14px;margin-bottom:22px;}
+  .aud-card.a p.desc{color:rgba(255,255,255,.65);}
+  .aud-card.b p.desc{color:var(--ink-soft);}
+  .aud-card ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .aud-card li{display:flex;gap:10px;font-size:14px;font-weight:600;align-items:flex-start;}
+  .aud-card.a li{color:#fff;}
+  .aud-tick{flex-shrink:0;width:19px;height:19px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;margin-top:2px;}
+  .aud-tick .icon{width:11px;height:11px;stroke-width:3;}
+  .aud-card.b .aud-tick{background:var(--teal);}
+
+  /* ===== DIỄN GIẢ ===== */
+  .speaker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  @media (max-width:900px){.speaker-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:520px){.speaker-grid{grid-template-columns:1fr;}}
+  .speaker{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-align:left;
+    transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .speaker:hover{transform:translateY(-4px);box-shadow:0 16px 32px -14px rgba(15,158,144,.25);border-color:#B9E9E2;}
+  .sp-avatar{
+    width:100%;aspect-ratio:1;border-radius:12px;
+    background:linear-gradient(135deg,var(--cream-deep),var(--teal-soft));
+    display:flex;align-items:center;justify-content:center;
+    color:var(--orange-deep);margin-bottom:14px;
+  }
+  .sp-avatar .icon{width:28px;height:28px;}
+  .speaker h4{font-size:14.5px;margin-bottom:3px;}
+  .speaker p{font-size:12.5px;color:var(--ink-soft);font-weight:600;line-height:1.4;}
+  .speaker p b{color:var(--ink);display:block;font-weight:700;}
+
+  /* ===== LỊCH TRÌNH ===== */
+  .agenda-date{
+    display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;
+    padding:12px 22px;border-radius:100px;font-weight:700;font-size:14px;margin-bottom:40px;
+  }
+  .agenda-date .icon{width:16px;height:16px;color:var(--orange);}
+  .agenda-date .d{color:var(--orange);}
+  .agenda-list{border-top:1px solid var(--line);}
+  .agenda-row{
+    display:grid;grid-template-columns:120px 44px 1fr;gap:18px;align-items:center;
+    padding:18px 0;border-bottom:1px solid var(--line);transition:background .2s ease;
+  }
+  .agenda-row:hover{background:var(--cream-deep);}
+  .agenda-row .time{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--ink-soft);}
+  .agenda-row .avatar{width:44px;height:44px;border-radius:50%;background:var(--cream-deep);color:var(--orange-deep);display:flex;align-items:center;justify-content:center;}
+  .agenda-row .avatar .icon{width:19px;height:19px;}
+  .agenda-row .content b{font-size:14.5px;display:block;}
+  .agenda-row .content span{font-size:12.5px;color:var(--ink-soft);}
+  .zone-title{
+    margin:38px 0 6px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;
+    text-transform:uppercase;letter-spacing:.08em;color:var(--orange-deep);
+    display:flex;align-items:center;gap:10px;
+  }
+  .zone-title::after{content:"";flex:1;height:1px;background:var(--line);}
+  .zone-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;}
+  @media (max-width:800px){.zone-cols{grid-template-columns:1fr;}}
+  .agenda-note{font-size:12px;color:var(--ink-soft);font-style:italic;margin-top:20px;}
+
+  /* ===== FAQ ===== */
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    cursor:pointer;font-weight:700;font-size:15.5px;
+  }
+  .faq-q .plus{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .25s ease, background .2s ease, border-color .2s ease;}
+  .faq-q .plus .icon{width:13px;height:13px;stroke-width:2.4;}
+  .faq-item[open] .plus{transform:rotate(135deg);background:var(--orange);border-color:var(--orange);color:#fff;}
+  .faq-a{padding-bottom:22px;font-size:14.5px;color:var(--ink-soft);max-width:760px;}
+  summary::-webkit-details-marker{display:none;}
+  summary{list-style:none;}
+
+  /* ===== CTA FINAL ===== */
+  .cta-final{
+    background:var(--ink);color:#fff;border-radius:28px;padding:64px 48px;
+    text-align:center;position:relative;overflow:hidden;
+  }
+  .cta-final::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 20% 20%, rgba(255,106,0,.28), transparent 55%),
+               radial-gradient(circle at 85% 80%, rgba(15,158,144,.28), transparent 50%);
+    animation:floatBlob 12s ease-in-out infinite;
+  }
+  .cta-final > *{position:relative;z-index:1;}
+  .cta-final h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:14px;}
+  .cta-final p{color:rgba(255,255,255,.65);margin-bottom:30px;font-size:15px;}
+  .cta-final .btn-primary{padding:17px 34px;font-size:15px;}
+  .cta-final .fine{margin-top:20px;font-size:12.5px;color:rgba(255,255,255,.4);}
+
+  /* ===== FOOTER ===== */
+  footer{padding:60px 0 30px;border-top:1px solid var(--line);}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:40px;}
+  @media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;}}
+  .foot-grid h5{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:16px;}
+  .foot-grid a{display:block;font-size:13.5px;margin-bottom:10px;color:var(--ink-soft);transition:color .15s;}
+  .foot-grid a:hover{color:var(--orange-deep);}
+  .foot-brand p{font-size:13px;color:var(--ink-soft);max-width:340px;margin-top:14px;}
+  .foot-bottom{
+    border-top:1px solid var(--line);padding-top:22px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-size:12.5px;color:var(--ink-soft);
+  }
+
+  :focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;} }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <svg class="icon" viewBox="0 0 24 24" width="15" height="15"><path d="M12 3l1.6 4.9L18 9.5l-4.4 1.6L12 16l-1.6-4.9L6 9.5l4.4-1.6L12 3Z"/></svg>
+  <span><b>Ưu đãi ra mắt:</b> 200 nhà bán hàng đăng ký sớm nhất nhận <b>3 tháng dùng thử Accio Work miễn phí</b> — <a href="#dang-ky">Đăng ký ngay</a></span>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">alibaba<span>.com</span></div>
+    <div class="navlinks">
+      <a href="#diem-nhan">Điểm nhấn</a>
+      <a href="#accio-work">Accio Work là gì</a>
+      <a href="#doi-tuong">Đối tượng</a>
+      <a href="#dien-gia">Diễn giả</a>
+      <a href="#lich-trinh">Lịch trình</a>
+      <a href="#cau-hoi">Câu hỏi</a>
+    </div>
+    <a class="navcta" href="#dang-ky">Đăng ký tham gia</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dotwrap"></span> Sự kiện ra mắt · Độc quyền nhà bán hàng Alibaba.com</div>
+      <h1>ACCIO WORK<br><em>AI Agent</em> đầu tiên<br>của Alibaba.com</h1>
+      <p class="lede">Vận hành gian hàng B2B không tốn sức — Accio Work trả lời khách hàng, tối ưu listing và báo cáo hiệu suất thay bạn, 24/7.</p>
+
+      <div class="hero-info">
+        <div class="info-chip"><span class="ic"><svg class="icon" viewBox="0 0 24 24" width="16" height="16"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span> 20.08.2026 · 13:00 – 17:30</div>
+        <div class="info-chip"><span class="ic"><svg class="icon" viewBox="0 0 24 24" width="16" height="16"><path d="M12 22s7-7.58 7-13a7 7 0 1 0-14 0c0 5.42 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg></span> Trực tiếp tại TP.HCM + Livestream toàn quốc</div>
+        <div class="info-chip"><span class="ic"><svg class="icon" viewBox="0 0 24 24" width="16" height="16"><path d="M3 9a2 2 0 0 1 0 4v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2a2 2 0 0 1 0-4V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2Z"/></svg></span> Miễn phí — giới hạn chỗ ngồi</div>
+      </div>
+
+      <div class="hero-ctas">
+        <a class="btn btn-primary" id="dang-ky" href="#">Đăng ký tham gia miễn phí
+          <svg class="icon" viewBox="0 0 24 24" width="16" height="16" stroke="#fff"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#accio-work">Tìm hiểu Accio Work</a>
+      </div>
+    </div>
+
+    <div class="agent-card">
+      <div class="scanline" aria-hidden="true"></div>
+      <div class="agent-card-head">
+        <div class="who">
+          <span class="bot-ic"><svg class="icon" viewBox="0 0 24 24" width="15" height="15"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9V5M9 5h6"/><circle cx="9" cy="14.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="14.5" r="1.1" fill="currentColor" stroke="none"/><path d="M2 13v3M22 13v3"/></svg></span>
+          Accio Work đang hoạt động
+        </div>
+        <div class="live-tag"><span class="dot-live"></span> LIVE</div>
+      </div>
+
+      <div class="agent-task">
+        <div class="check"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="txt">Trả lời 14 inquiry mới từ khách Mỹ &amp; Đức<small>Tự động dịch &amp; phản hồi trong 8 giây</small></div>
+      </div>
+      <div class="agent-task">
+        <div class="check"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="txt">Tối ưu tiêu đề cho 6 sản phẩm chủ lực<small>Chuẩn từ khoá tìm kiếm tuần này</small></div>
+      </div>
+      <div class="agent-task">
+        <div class="check"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="txt">Cảnh báo 2 đối thủ vừa giảm giá<small>Đề xuất điều chỉnh chiến lược giá</small></div>
+      </div>
+      <div class="agent-task">
+        <div class="check"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="txt">Tạo báo cáo hiệu suất gian hàng tuần 32<small>Sẵn sàng gửi cho quản lý</small></div>
+      </div>
+
+      <div class="agent-foot">
+        <span>Thời gian bạn tiết kiệm hôm nay</span>
+        <b>≈ 3 giờ 40 phút</b>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 5 LÝ DO ================= -->
+<section id="diem-nhan">
+  <div class="wrap">
+    <div class="reasons-head reveal">
+      <div class="eyebrow" style="margin:0 auto 16px"><span class="dotwrap"></span> 5 lý do không nên bỏ lỡ</div>
+      <h2>Một buổi chiều, thay đổi cách bạn vận hành gian hàng</h2>
+    </div>
+    <div class="reason-grid">
+      <div class="reason reveal" style="--d:.05s">
+        <span class="num">01</span>
+        <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 19 2c0 2.52-.6 8.4-6 10z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+        <p>Ra mắt lần đầu Accio Work — AI Agent "may đo" riêng cho nhà bán B2B Việt Nam</p>
+      </div>
+      <div class="reason reveal" style="--d:.1s">
+        <span class="num">02</span>
+        <div class="icon-badge teal"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5-6-3.5Z" fill="currentColor" stroke="none"/></svg></div>
+        <p>Xem demo trực tiếp Accio Work xử lý đơn hỏi hàng &amp; đơn thật trên sân khấu</p>
+      </div>
+      <div class="reason reveal" style="--d:.15s">
+        <span class="num">03</span>
+        <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7h-6v6"/></svg></div>
+        <p>Cập nhật xu hướng AI trong thương mại điện tử B2B toàn cầu 2026–2027</p>
+      </div>
+      <div class="reason reveal" style="--d:.2s">
+        <span class="num">04</span>
+        <div class="icon-badge teal"><svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <p>Tư vấn 1:1 cùng chuyên gia Alibaba.com — setup Accio Work ngay tại chỗ</p>
+      </div>
+      <div class="reason reveal" style="--d:.25s">
+        <span class="num">05</span>
+        <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <p>Kết nối cộng đồng nhà xuất khẩu Việt Nam đang ứng dụng AI vào vận hành</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ĐIỂM NHẤN CHI TIẾT ================= -->
+<section class="section-alt" id="accio-work">
+  <div class="wrap">
+
+    <div class="highlight-block reveal">
+      <div>
+        <span class="highlight-tag"><svg class="icon" viewBox="0 0 24 24" width="14" height="14"><path d="M12 3l1.6 4.9L18 9.5l-4.4 1.6L12 16l-1.6-4.9L6 9.5l4.4-1.6L12 3Z"/></svg> Accio Work là gì</span>
+        <h3>Một <b>AI Agent</b> — bốn việc bạn từng phải tự làm</h3>
+      </div>
+      <ul class="check-list">
+        <li><span class="cm"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Tự động trả lời inquiry đa ngôn ngữ 24/7, đúng giọng thương hiệu, đúng ngữ cảnh đơn hàng</li>
+        <li><span class="cm"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Gợi ý tối ưu tiêu đề, mô tả và từ khoá sản phẩm chuẩn thuật toán tìm kiếm Alibaba.com</li>
+        <li><span class="cm"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Theo dõi đối thủ cùng ngành hàng, cảnh báo biến động giá và đề xuất chiến lược phản hồi</li>
+        <li><span class="cm"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Tự động tổng hợp báo cáo hiệu suất gian hàng theo tuần/tháng, sẵn sàng để báo cáo cấp trên</li>
+      </ul>
+    </div>
+
+    <div class="highlight-block reveal">
+      <div>
+        <span class="highlight-tag"><svg class="icon" viewBox="0 0 24 24" width="14" height="14"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7h-6v6"/></svg> Câu chuyện thành công</span>
+        <h3>Từ nhà máy Việt Nam đến <b>gian hàng vận hành bằng AI</b></h3>
+      </div>
+      <ul class="check-list">
+        <li><span class="cm"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Hành trình Sukavina rút ngắn thời gian phản hồi khách quốc tế nhờ Accio Work trong giai đoạn thử nghiệm sớm</li>
+        <li><span class="cm"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Viet Argo chia sẻ cách tối ưu listing tự động giúp gian hàng nổi bật hơn trong kết quả tìm kiếm</li>
+        <li><span class="cm"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Đại diện đội ngũ sản phẩm Alibaba.com hé lộ lộ trình phát triển AI Agent giai đoạn 2026–2027</li>
+      </ul>
+    </div>
+
+    <div class="highlight-block reveal">
+      <div>
+        <span class="highlight-tag"><svg class="icon" viewBox="0 0 24 24" width="14" height="14"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> Tư vấn &amp; kết nối</span>
+        <h3>Rời sự kiện với gian hàng đã <b>sẵn sàng chạy AI</b></h3>
+      </div>
+      <ul class="check-list">
+        <li><span class="cm"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Được đội ngũ Alibaba.com Việt Nam trực tiếp hỗ trợ kích hoạt Accio Work trên gian hàng của bạn</li>
+        <li><span class="cm"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Nhận ưu đãi dùng thử Accio Work miễn phí 3 tháng dành riêng cho người tham dự</li>
+        <li><span class="cm"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Kết nối với cộng đồng nhà xuất khẩu Việt Nam đang chuyển đổi vận hành bằng AI</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= CASE STUDIES ================= -->
+<section>
+  <div class="wrap">
+    <div class="case-head reveal">
+      <div class="eyebrow" style="margin:0 auto 16px"><span class="dotwrap"></span> Chia sẻ kinh nghiệm</div>
+      <h2 style="font-size:clamp(24px,3vw,32px)">Nhà xuất khẩu Việt Nam đã thử nghiệm cùng Accio Work</h2>
+    </div>
+    <div class="case-grid">
+      <div class="case-card reveal" style="--d:.05s">
+        <div class="case-logo">SK</div>
+        <h4>Sukavina</h4>
+        <p>Thương hiệu thủ công mỹ nghệ xuất khẩu, tham gia nhóm thử nghiệm sớm Accio Work cho khâu chăm sóc khách hàng quốc tế.</p>
+        <div class="case-stat"><span class="big" data-count="-60%">0%</span><span class="lbl">thời gian phản hồi inquiry</span></div>
+      </div>
+      <div class="case-card reveal" style="--d:.15s">
+        <div class="case-logo">VA</div>
+        <h4>Viet Argo</h4>
+        <p>Nhà xuất khẩu nông sản, sử dụng gợi ý tối ưu listing của Accio Work để cải thiện khả năng hiển thị sản phẩm.</p>
+        <div class="case-stat"><span class="big" data-count="+38%">0%</span><span class="lbl">tăng trưởng CVR sau tối ưu</span></div>
+      </div>
+      <div class="case-card reveal" style="--d:.25s">
+        <div class="case-logo">PM</div>
+        <h4>PIMA</h4>
+        <p>Doanh nghiệp sản xuất, ứng dụng báo cáo tự động của Accio Work để tiết kiệm thời gian tổng hợp số liệu vận hành.</p>
+        <div class="case-stat"><span class="big" data-count="3.5h">0h</span><span class="lbl">tiết kiệm mỗi tuần</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ĐỐI TƯỢNG ================= -->
+<section class="section-alt" id="doi-tuong">
+  <div class="wrap">
+    <div class="reasons-head reveal">
+      <div class="eyebrow" style="margin:0 auto 16px"><span class="dotwrap"></span> Đối tượng tham gia</div>
+      <h2>Sự kiện dành cho ai</h2>
+    </div>
+    <div class="audience-grid">
+      <div class="aud-card a reveal" style="--d:.05s">
+        <h3>Nhà bán hàng hiện hữu trên Alibaba.com</h3>
+        <p class="desc">Doanh nghiệp đang vận hành gian hàng, muốn giảm tải công việc lặp lại và tăng tốc độ phản hồi khách hàng.</p>
+        <ul>
+          <li><span class="aud-tick"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Trải nghiệm Accio Work xử lý inquiry thật của gian hàng</li>
+          <li><span class="aud-tick"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Nhận ưu đãi dùng thử miễn phí 3 tháng</li>
+          <li><span class="aud-tick"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Lộ trình tối ưu vận hành bằng AI theo từng ngành hàng</li>
+        </ul>
+      </div>
+      <div class="aud-card b reveal" style="--d:.15s">
+        <h3>Doanh nghiệp xuất khẩu tiềm năng</h3>
+        <p class="desc">Nhà sản xuất, thương nhân chưa bán hàng trên Alibaba.com, muốn tìm hiểu vận hành B2B bằng AI ngay từ đầu.</p>
+        <ul>
+          <li><span class="aud-tick"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Hiểu cách một AI Agent hỗ trợ vận hành gian hàng B2B</li>
+          <li><span class="aud-tick"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Hướng dẫn mở gian hàng và kích hoạt Accio Work</li>
+          <li><span class="aud-tick"><svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Kết nối chuyên gia Alibaba.com Việt Nam</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DIỄN GIẢ ================= -->
+<section id="dien-gia">
+  <div class="wrap">
+    <div class="reasons-head reveal">
+      <div class="eyebrow" style="margin:0 auto 16px"><span class="dotwrap"></span> Diễn giả nổi bật</div>
+      <h2>Người xây dựng và ứng dụng Accio Work</h2>
+    </div>
+    <div class="speaker-grid">
+      <div class="speaker reveal" style="--d:.03s"><div class="sp-avatar"><svg class="icon" viewBox="0 0 24 24" width="28" height="28"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9V5M9 5h6"/><circle cx="9" cy="14.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="14.5" r="1.1" fill="currentColor" stroke="none"/></svg></div><h4>[Tên diễn giả]</h4><p><b>Trưởng nhóm sản phẩm AI</b>Alibaba.com Việt Nam</p></div>
+      <div class="speaker reveal" style="--d:.08s"><div class="sp-avatar"><svg class="icon" viewBox="0 0 24 24" width="28" height="28"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 19 2c0 2.52-.6 8.4-6 10z"/></svg></div><h4>[Tên diễn giả]</h4><p><b>Giám đốc phát triển nhà bán hàng</b>Alibaba.com Việt Nam</p></div>
+      <div class="speaker reveal" style="--d:.13s"><div class="sp-avatar"><svg class="icon" viewBox="0 0 24 24" width="28" height="28"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-1L3 20l1.1-3.9A8.5 8.5 0 1 1 21 11.5Z"/></svg></div><h4>[Tên diễn giả]</h4><p><b>Quản lý chăm sóc khách hàng cấp cao</b>Alibaba.com khu vực Đông Nam Á</p></div>
+      <div class="speaker reveal" style="--d:.18s"><div class="sp-avatar"><svg class="icon" viewBox="0 0 24 24" width="28" height="28"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5-9 9"/></svg></div><h4>[Tên đại diện]</h4><p><b>Nhà sáng lập</b>Sukavina</p></div>
+      <div class="speaker reveal" style="--d:.03s"><div class="sp-avatar"><svg class="icon" viewBox="0 0 24 24" width="28" height="28"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h4>[Tên đại diện]</h4><p><b>Giám đốc điều hành</b>Viet Argo</p></div>
+      <div class="speaker reveal" style="--d:.08s"><div class="sp-avatar"><svg class="icon" viewBox="0 0 24 24" width="28" height="28"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div><h4>[Tên diễn giả]</h4><p><b>Chuyên gia dữ liệu &amp; tăng trưởng</b>Alibaba.com Việt Nam</p></div>
+      <div class="speaker reveal" style="--d:.13s"><div class="sp-avatar"><svg class="icon" viewBox="0 0 24 24" width="28" height="28"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></div><h4>[Tên diễn giả]</h4><p><b>Trưởng phòng Marketing</b>Alibaba.com Việt Nam</p></div>
+      <div class="speaker reveal" style="--d:.18s"><div class="sp-avatar"><svg class="icon" viewBox="0 0 24 24" width="28" height="28"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5M9 22h6"/></svg></div><h4>[Tên đại diện]</h4><p><b>Đại diện doanh nghiệp</b>PIMA</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LỊCH TRÌNH ================= -->
+<section class="section-alt" id="lich-trinh">
+  <div class="wrap">
+    <div class="reasons-head reveal" style="text-align:left;margin-bottom:24px">
+      <div class="eyebrow" style="margin:0 0 16px"><span class="dotwrap"></span> Lịch trình sự kiện</div>
+      <h2>20.08.2026 — Từ ra mắt đến thực chiến cùng AI</h2>
+    </div>
+
+    <div class="agenda-date reveal"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> <span class="d">20.08.2026</span> · 13:00 — Khai mạc sự kiện</div>
+
+    <div class="agenda-list reveal">
+      <div class="agenda-row">
+        <div class="time">13:00–13:15</div><div class="avatar"><svg class="icon" viewBox="0 0 24 24" width="19" height="19"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5M9 22h6"/></svg></div>
+        <div class="content"><b>Phát biểu khai mạc</b><span>Từ lãnh đạo Alibaba.com Việt Nam</span></div>
+      </div>
+      <div class="agenda-row">
+        <div class="time">13:15–13:45</div><div class="avatar"><svg class="icon" viewBox="0 0 24 24" width="19" height="19"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9V5M9 5h6"/><circle cx="9" cy="14.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="14.5" r="1.1" fill="currentColor" stroke="none"/></svg></div>
+        <div class="content"><b>Ra mắt Accio Work — AI Agent đầu tiên của Alibaba.com</b><span>Giới thiệu năng lực, demo trực tiếp trên gian hàng thật</span></div>
+      </div>
+      <div class="agenda-row">
+        <div class="time">13:45–14:15</div><div class="avatar"><svg class="icon" viewBox="0 0 24 24" width="19" height="19"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></div>
+        <div class="content"><b>Xu hướng AI trong thương mại điện tử B2B toàn cầu</b><span>Góc nhìn dữ liệu và dự báo 2026–2027</span></div>
+      </div>
+      <div class="agenda-row">
+        <div class="time">14:15–14:45</div><div class="avatar"><svg class="icon" viewBox="0 0 24 24" width="19" height="19"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-1L3 20l1.1-3.9A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
+        <div class="content"><b>Hành trình vận hành bằng AI: Sukavina &amp; Viet Argo</b><span>Chia sẻ trải nghiệm thực tế trong giai đoạn thử nghiệm sớm</span></div>
+      </div>
+    </div>
+
+    <div class="zone-title reveal">14:45 – 15:15 · Nghỉ giữa giờ trước khi vào 4 khu vực trải nghiệm</div>
+
+    <div class="zone-cols">
+      <div class="reveal" style="--d:.03s">
+        <div class="zone-title">Khu A · Trả lời khách hàng tự động</div>
+        <div class="agenda-list">
+          <div class="agenda-row"><div class="time">15:15–16:00</div><div class="avatar"><svg class="icon" viewBox="0 0 24 24" width="19" height="19"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-1L3 20l1.1-3.9A8.5 8.5 0 1 1 21 11.5Z"/></svg></div><div class="content"><b>Gặp gỡ chuyên gia: Thiết lập trả lời inquiry đa ngôn ngữ</b><span>Thực hành trên gian hàng của bạn</span></div></div>
+          <div class="agenda-row"><div class="time">16:00–16:45</div><div class="avatar"><svg class="icon" viewBox="0 0 24 24" width="19" height="19"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div class="content"><b>Giữ đúng giọng thương hiệu khi AI trả lời khách</b><span>Tinh chỉnh kịch bản phản hồi theo ngành hàng</span></div></div>
+        </div>
+      </div>
+      <div class="reveal" style="--d:.08s">
+        <div class="zone-title">Khu B · Tối ưu Listing &amp; Content AI</div>
+        <div class="agenda-list">
+          <div class="agenda-row"><div class="time">15:15–16:00</div><div class="avatar"><svg class="icon" viewBox="0 0 24 24" width="19" height="19"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/></svg></div><div class="content"><b>Gặp gỡ chuyên gia: Tối ưu tiêu đề &amp; mô tả bằng AI</b><span>Chuẩn từ khoá tìm kiếm Alibaba.com</span></div></div>
+          <div class="agenda-row"><div class="time">16:00–16:45</div><div class="avatar"><svg class="icon" viewBox="0 0 24 24" width="19" height="19"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5-9 9"/></svg></div><div class="content"><b>Tạo hình ảnh &amp; nội dung sản phẩm cùng AI</b><span>Demo công cụ sáng tạo tích hợp Accio Work</span></div></div>
+        </div>
+      </div>
+      <div class="reveal" style="--d:.13s">
+        <div class="zone-title">Khu C · Phân tích dữ liệu &amp; Báo cáo</div>
+        <div class="agenda-list">
+          <div class="agenda-row"><div class="time">16:45–17:15</div><div class="avatar"><svg class="icon" viewBox="0 0 24 24" width="19" height="19"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div><div class="content"><b>Gặp gỡ chuyên gia: Đọc báo cáo tự động của Accio Work</b><span>Từ số liệu đến quyết định vận hành</span></div></div>
+        </div>
+      </div>
+      <div class="reveal" style="--d:.18s">
+        <div class="zone-title">Khu D · Chiến lược tăng trưởng</div>
+        <div class="agenda-list">
+          <div class="agenda-row"><div class="time">16:45–17:15</div><div class="avatar"><svg class="icon" viewBox="0 0 24 24" width="19" height="19"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></div><div class="content"><b>Gặp gỡ chuyên gia: Lộ trình mở rộng cùng AI Agent</b><span>Từ vận hành thủ công đến tự động hoá toàn diện</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="agenda-note">17:15 — Kết thúc sự kiện · Lịch trình và khách mời dự kiến có thể thay đổi dựa trên tình hình thực tế</p>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="cau-hoi">
+  <div class="wrap" style="max-width:820px">
+    <div class="reasons-head reveal">
+      <div class="eyebrow" style="margin:0 auto 16px"><span class="dotwrap"></span> Câu hỏi thường gặp</div>
+      <h2 style="font-size:clamp(24px,3vw,32px)">Giải đáp trước khi bạn đăng ký</h2>
+    </div>
+
+    <details class="faq-item reveal" open>
+      <summary class="faq-q">Cách thức đăng ký tham gia sự kiện? <span class="plus"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+      <div class="faq-a">Nhà bán hàng vui lòng điền đầy đủ thông tin theo biểu mẫu đăng ký tại nút "Đăng ký tham gia miễn phí" phía trên. Số lượng chỗ ngồi có giới hạn.</div>
+    </details>
+    <details class="faq-item reveal">
+      <summary class="faq-q">Sự kiện có thu phí không? <span class="plus"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+      <div class="faq-a">Sự kiện hoàn toàn miễn phí, tuy nhiên chỉ dành cho nhà bán hàng đã đăng ký trước và được xác nhận tham dự.</div>
+    </details>
+    <details class="faq-item reveal">
+      <summary class="faq-q">Accio Work có phải trả phí sau khi dùng thử không? <span class="plus"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+      <div class="faq-a">Người tham dự sự kiện nhận ưu đãi dùng thử miễn phí 3 tháng. Chi tiết chính sách sau thời gian dùng thử sẽ được đội ngũ Alibaba.com Việt Nam tư vấn trực tiếp tại sự kiện.</div>
+    </details>
+    <details class="faq-item reveal">
+      <summary class="faq-q">Tôi có cần mang theo tài khoản gian hàng để trải nghiệm không? <span class="plus"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+      <div class="faq-a">Nên mang theo thiết bị đăng nhập được tài khoản gian hàng để được chuyên gia hỗ trợ kích hoạt Accio Work trực tiếp tại 4 khu vực trải nghiệm.</div>
+    </details>
+    <details class="faq-item reveal">
+      <summary class="faq-q">Sự kiện có tổ chức tại khu vực khác ngoài TP.HCM không? <span class="plus"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+      <div class="faq-a">Sự kiện tổ chức trực tiếp tại TP.HCM và livestream toàn quốc. Nhà bán hàng ở các tỉnh thành khác có thể theo dõi trực tuyến và đăng ký tư vấn 1:1 sau sự kiện.</div>
+    </details>
+    <details class="faq-item reveal">
+      <summary class="faq-q">Tôi có thể xem lại sự kiện ở đâu? <span class="plus"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+      <div class="faq-a">Bản ghi hình sự kiện sẽ được chia sẻ qua kênh chính thức của Alibaba.com Việt Nam sau khi kết thúc chương trình.</div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= CTA CUỐI ================= -->
+<section>
+  <div class="wrap">
+    <div class="cta-final reveal">
+      <h2>Để Accio Work vận hành thay bạn — bắt đầu từ hôm nay</h2>
+      <p>Đăng ký ngay để giữ chỗ và nhận ưu đãi dùng thử Accio Work miễn phí 3 tháng.</p>
+      <a class="btn btn-primary" href="#">Đăng ký tham gia miễn phí
+        <svg class="icon" viewBox="0 0 24 24" width="16" height="16" stroke="#fff"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="fine">Sự kiện miễn phí · Giới hạn chỗ ngồi · Ưu tiên nhà bán hàng đăng ký sớm</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo">alibaba<span>.com</span></div>
+        <p>Alibaba.com là nền tảng thương mại điện tử B2B hàng đầu, kết nối nhà bán hàng Việt Nam với hàng triệu người mua doanh nghiệp trên toàn thế giới.</p>
+      </div>
+      <div>
+        <h5>Sự kiện</h5>
+        <a href="#diem-nhan">Điểm nhấn sự kiện</a>
+        <a href="#dien-gia">Diễn giả</a>
+        <a href="#lich-trinh">Lịch trình</a>
+      </div>
+      <div>
+        <h5>Accio Work</h5>
+        <a href="#accio-work">Tính năng AI Agent</a>
+        <a href="#">Câu chuyện thành công</a>
+        <a href="#">Đăng ký dùng thử</a>
+      </div>
+      <div>
+        <h5>Hỗ trợ</h5>
+        <a href="#cau-hoi">Câu hỏi thường gặp</a>
+        <a href="#">Liên hệ Alibaba.com Việt Nam</a>
+        <a href="#">Kênh thông tin chính thức</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Alibaba.com. Trang minh hoạ sự kiện — nội dung do Ngọc biên soạn.</span>
+      <span>Thiết kế theo phong cách hội nghị Amazon Global Selling Việt Nam</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  var revealEls = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  // Count-up numbers
+  var counters = document.querySelectorAll('[data-count]');
+  var io2 = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(!entry.isIntersecting) return;
+      var el = entry.target;
+      var target = el.getAttribute('data-count');
+      var m = target.match(/^([+-]?)(\d+\.?\d*)(.*)$/);
+      if(!m){ el.textContent = target; io2.unobserve(el); return; }
+      var sign = m[1], num = parseFloat(m[2]), suffix = m[3], hasDecimal = m[2].indexOf('.') !== -1;
+      var start = null, dur = 1100;
+      function frame(ts){
+        if(!start) start = ts;
+        var p = Math.min((ts-start)/dur, 1);
+        var eased = 1 - Math.pow(1-p, 3);
+        var cur = num * eased;
+        var display = (sign === '-' ? '-' : sign === '+' ? '+' : '') + (hasDecimal ? cur.toFixed(1) : Math.round(cur)) + suffix;
+        el.textContent = display;
+        if(p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+      io2.unobserve(el);
+    });
+  }, {threshold:0.5});
+  counters.forEach(function(el){ io2.observe(el); });
+</script>
+
+</body>
+</html>
